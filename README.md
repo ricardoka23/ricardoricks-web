@@ -31,3 +31,10 @@ Usa Netlify Forms: los mensajes llegan al panel de Netlify (Forms) y puedes acti
 
 - Fotos (portada, retrato y estudio), logo y colores definitivos.
 - Email profesional de contacto.
+
+## Publicación de prueba
+
+La versión de prueba se publica con GitHub Pages desde la rama `main` (carpeta raíz):
+https://ricardoka23.github.io/ricardoricks-web/
+
+En esa versión Spotify suena dentro de la página. El formulario de contacto se activa en la web definitiva (Netlify o dominio propio).
