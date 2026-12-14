@@ -1,0 +1,33 @@
+# Web de Ricardo Ricks
+
+Web estática (HTML, CSS y JavaScript, sin instalar nada). Se publica gratis en Netlify.
+
+## Archivos
+
+- `index.html`: textos de todas las secciones (inicio, bio, catálogo, sello, estudio, prensa, contacto).
+- `estilos.css`: colores y diseño. Los colores principales están arriba del todo (`--red`, `--bg`...).
+- `app.js`: carga el catálogo, el buscador y el formulario.
+- `catalogo.csv`: **el catálogo de canciones**.
+
+## Cómo añadir una canción
+
+1. Abre `catalogo.csv` (en GitHub pulsa el lápiz, o ábrelo con Excel o Google Sheets).
+2. Añade una fila con estas columnas:
+   - `titulo`: nombre del tema
+   - `artista`: artista o artistas (si lleva comas, ponlo entre comillas: `"SilverEsc, El Chulo y Makano"`)
+   - `anio`: año (puede quedar vacío)
+   - `rol`: Producción, Composición, Artista, Mezcla, Sello...
+   - `sello`: sello del lanzamiento
+   - `enlace`: enlace a Spotify, YouTube o Apple Music (puede quedar vacío)
+   - `destacado`: escribe `si` para que salga en las tarjetas grandes (máximo 8)
+3. Guarda. Si lo editas en Excel, guárdalo como **CSV UTF-8**.
+4. Al guardar en GitHub, Netlify publica el cambio solo en un minuto.
+
+## Formulario de contacto
+
+Usa Netlify Forms: los mensajes llegan al panel de Netlify (Forms) y puedes activar avisos por email allí.
+
+## Pendiente
+
+- Fotos (portada, retrato y estudio), logo y colores definitivos.
+- Email profesional de contacto.

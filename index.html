@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ricardo Ricks · Productor musical</title>
+<meta name="claude:search" content="Web de un productor de música urbana latina con estética de portada de álbum: portada a pantalla completa con visualizador de audio animado, título con efecto glitch, cinta de artistas en movimiento, lanzamientos como portadas de disco, tracklist con buscador, sello, estudio, prensa y contacto. Negro, rojo neón y grano.">
+<meta name="description" content="Ricardo Ricks, productor de reguetón, dembow y trap entre Panamá y España. Sello RK Multimedia Studio y estudio RKM STUDIO en Aranjuez (Madrid).">
+<meta property="og:title" content="Ricardo Ricks · Productor musical">
+<meta property="og:description" content="Reguetón, dembow y trap entre Panamá y Madrid. Sello RK Multimedia Studio y estudio RKM STUDIO.">
+<meta name="theme-color" content="#050505">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Permanent+Marker&family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilos.css?v=17">
+<link rel="stylesheet" href="extras.css?v=3">
+</head>
+<body data-paleta="neon" data-hero="slides">
+<div class="grain" aria-hidden="true"></div>
+
+<header class="top">
+  <a class="logo" href="#inicio" aria-label="Ricardo Ricks, inicio"><img src="img/logo-ricardo-ricks.svg" alt="Ricardo Ricks" width="180" height="46"></a>
+  <button class="menu-btn" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+  <nav class="scroll" id="menu" aria-label="Secciones">
+    <a href="#musica">Música</a><a href="#lab">Lab</a><a href="#bio">Bio</a><a href="#galeria">Fotos</a><a href="#sello">Sello</a><a href="#estudio">Estudio</a><a href="#prensa">Prensa</a><a href="#contacto" class="cta">Booking</a>
+  </nav>
+</header>
+
+<main>
+<!-- PORTADA -->
+<section id="inicio" class="hero">
+  <!-- Fotos de portada: la primera es la principal; las demás rotan en las versiones 2 y 3 -->
+  <!-- Vídeo de portada: pon la ruta en VIDEO_PORTADA (extras.js) cuando haya clips -->
+  <video class="hero-video" id="heroVideo" muted loop playsinline preload="none" hidden aria-hidden="true"></video>
+  <p class="tc mono" aria-label="Hora en Panamá y en Madrid"><span>Panamá <b id="hPty">--:--</b></span><i aria-hidden="true">✈</i><span>Madrid <b id="hMad">--:--</b></span></p>
+  <div class="slides" aria-hidden="true">
+    <div class="slide on"><picture><source media="(max-width:800px)" srcset="img/portada/portada-principal-movil.webp"><img src="img/portada/portada-principal.webp" alt="" fetchpriority="high"></picture></div>
+    <div class="slide"><picture><source media="(max-width:800px)" srcset="img/portada/portada-rk-1-movil.webp"><img src="img/portada/portada-rk-1.webp" alt="" loading="lazy"></picture></div>
+    <div class="slide"><picture><source media="(max-width:800px)" srcset="img/portada/portada-rk-2-movil.webp"><img src="img/portada/portada-rk-2.webp" alt="" loading="lazy"></picture></div>
+  </div>
+  <div class="leak" aria-hidden="true"></div>
+  <div class="spot" aria-hidden="true"></div>
+  <canvas id="viz" aria-hidden="true"></canvas>
+  <div class="stories" aria-hidden="true"><i></i><i></i><i></i></div>
+  <div class="h-arrows"><button type="button" id="hprev" aria-label="Foto anterior">←</button><button type="button" id="hnext" aria-label="Foto siguiente">→</button></div>
+
+  <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
+    <defs><path id="circ" d="M100,100 m-78,0 a78,78 0 1,1 156,0 a78,78 0 1,1 -156,0"/></defs>
+    <text><textPath href="#circ">SABOR LATINO · HECHO EN EUROPA · RKM STUDIO ·</textPath></text>
+    <text class="b-from" x="100" y="92" text-anchor="middle">PTY</text>
+    <path class="b-arc" d="M78 100 Q100 112 122 100" />
+    <text class="b-to" x="100" y="134" text-anchor="middle">MAD</text>
+  </svg>
+  <ul class="stickers mono" aria-hidden="true">
+    <li class="s1">★ RK Music</li>
+    <li class="s2"><b id="nTemas">50+</b> producciones</li>
+    <li class="s3">Dembow · Trap</li>
+    <li class="s4 tagged">Sabor latino</li>
+  </ul>
+
+  <div class="hero-in">
+    <p class="mono tag"><span class="rec"></span> En el estudio ahora · Aranjuez, Madrid</p>
+    <h1><span class="glitch" data-t="RICARDO">RICARDO</span><span class="glitch out" data-t="RICKS">RICKS</span></h1>
+    <p class="rot">Produce <span class="words"><b>reguetón</b><b>dembow</b><b>trap</b><b>dancehall</b><b>hits</b></span></p>
+    <div class="hero-foot">
+      <button class="play" type="button" data-pl="5DLMV0hpUHHVV269d74U5H" aria-label="Escuchar todas las producciones"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button>
+      <div class="np mono"><span class="eq mini" aria-hidden="true"><i></i><i></i><i></i><i></i></span> Escucha sus producciones<br><small>Mista Mach · SilverEsc · Aspirante · Makano</small></div>
+    </div>
+  </div>
+  <div class="scroll-cue mono" aria-hidden="true">Scroll</div>
+  <div class="tape mono" aria-hidden="true"><div class="track"><span>RKM Studio</span><span>Aranjuez</span><span>RK Music</span><span>Dembow</span><span>Reguetón</span><span>Trap</span><span>RKM Studio</span><span>Aranjuez</span><span>RK Music</span><span>Dembow</span><span>Reguetón</span><span>Trap</span></div></div>
+  <div class="marquee mono" aria-label="Artistas con los que ha trabajado">
+    <div class="track">
+      <span>Mista Mach</span><span>Makano</span><span>Jacob Forever</span><span>El Chulo</span><span>Aspirante</span><span>SilverEsc</span><span>Demphra</span><span>Maicky Miller</span><span>Larimar</span><span>La Mara Santos</span>
+      <span aria-hidden="true">Mista Mach</span><span aria-hidden="true">Makano</span><span aria-hidden="true">Jacob Forever</span><span aria-hidden="true">El Chulo</span><span aria-hidden="true">Aspirante</span><span aria-hidden="true">SilverEsc</span><span aria-hidden="true">Demphra</span><span aria-hidden="true">Maicky Miller</span><span aria-hidden="true">Larimar</span><span aria-hidden="true">La Mara Santos</span>
+    </div>
+  </div>
+</section>
+
+<!-- MÚSICA -->
+<section id="musica">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="split">Lanzamientos</h2>
+      <p class="mono">Side A / Selección</p>
+    </div>
+    <div class="covers" id="destacados"></div>
+    <div class="car-nav">
+      <button type="button" id="prev" aria-label="Anterior">←</button>
+      <button type="button" id="next" aria-label="Siguiente">→</button>
+      <div class="car-prog" aria-hidden="true"><i id="prog"></i></div>
+    </div>
+
+
+  </div>
+  <a class="feature" href="https://www.que.es/2022/08/26/ricardo-ricks-estrena-donde-esta-junto-al-cantante-mista-mach/" target="_blank" rel="noopener">
+    <div class="duo"><img src="img/ricardo-mista-mach.jpg" alt="Ricardo Ricks y Mista Mach" loading="lazy"></div>
+    <div class="feature-in wrap">
+      <p class="mono">Single · 2022 · Videoclip rodado en Aranjuez</p>
+      <h2 class="glitch" data-t="DÓNDE ESTÁ">DÓNDE ESTÁ</h2>
+      <p class="feat"><span>Mista Mach</span> × <span>Ricardo Ricks</span></p>
+      <span class="tagged sm">prod. RKM</span>
+    </div>
+  </a>
+  <div class="wrap">
+    <div class="sec-head rv">
+      <h2 class="split">Tracklist</h2>
+      <div class="tools">
+        <label for="q" class="sr">Buscar tema o artista</label>
+        <input id="q" type="search" placeholder="Buscar tema o artista…" class="mono">
+        <label for="rol" class="sr">Filtrar por rol</label>
+        <select id="rol" class="mono"><option value="">Todo</option></select>
+      </div>
+    </div>
+    <ol class="tracks" id="tracks"></ol>
+    <div class="more"><button type="button" class="btn ghost" id="mas" hidden></button><p class="mono count" id="count" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<!-- BIO -->
+
+<!-- LAB: caja de ritmos + maqueta vs máster -->
+<section id="lab" class="lab">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="split">El Lab</h2><p class="mono">Toca los pads · o usa el teclado</p></div>
+    <div class="lab-grid">
+      <div class="beat rv" id="beat">
+        <div class="beat-top">
+          <p class="mono beat-name"><span class="rec"></span> RR-16 · Beat tape</p>
+          <div class="beat-ctl">
+            <button type="button" class="chip" data-loop="dembow">▶ Dembow</button>
+            <button type="button" class="chip" data-loop="reggaeton">▶ Reguetón</button>
+            <button type="button" class="chip" data-loop="trap">▶ Trap</button>
+          </div>
+        </div>
+        <div class="steps" id="steps" aria-hidden="true"></div>
+        <div class="pads" id="pads"></div>
+        <p class="mono beat-foot">Sonidos de prueba · pronto con los kits de Ricardo Ricks</p>
+      </div>
+      <div class="mix rv" id="mix">
+        <p class="mono">Antes / después</p>
+        <h3>Maqueta <span>vs</span> Máster</h3>
+        <p class="mix-p">Arrastra la línea y escucha lo que cambia una mezcla profesional: cuerpo, brillo y pegada.</p>
+        <div class="ab" id="ab" role="slider" tabindex="0" aria-label="Maqueta o máster" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50">
+          <canvas id="abc"></canvas>
+          <div class="ab-line" id="abl"><i></i></div>
+          <span class="ab-t l mono">Maqueta</span><span class="ab-t r mono">Máster</span>
+        </div>
+        <button type="button" class="btn mix-play" id="mixplay">▶ Escuchar</button>
+        <p class="mono mix-note">Demo sintetizada · se cambiará por un tema real</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="bio" class="bio">
+  <div class="wrap bio-grid">
+    <div class="bio-txt">
+      <p class="mono rv">Bio</p>
+      <p class="big rv">De <em>Panamá</em> a Madrid.</p>
+      <p class="sub rv">Ritmo latino para España, talento español para el mundo latino.</p>
+      <p class="rv">Productor, compositor y artista nacido en Ciudad de Panamá. Desde 2016 produce reguetón, dembow, dancehall y trap con su sello RK Music, y desde 2022 lo hace en su propio estudio en Aranjuez.</p>
+      <ul class="facts rv">
+        <li><b>2016</b><span>nace su sello</span></li>
+        <li><b data-n="54">54</b><span>producciones</span></li>
+        <li><b>2</b><span>países</span></li>
+      </ul>
+    </div>
+    <div class="bio-pics rv">
+      <figure class="bp1 duo"><img src="img/fotos/cuero-retrato.webp" alt="Retrato de Ricardo Ricks con chaqueta de cuero" loading="lazy"></figure>
+      <figure class="bp2 duo"><img src="img/fotos/nieve-azul.webp" alt="Ricardo Ricks con plumífero azul" loading="lazy"></figure>
+      <span class="tagged bt">since 2016</span>
+    </div>
+  </div>
+  <div class="years scroll rv" tabindex="0" aria-label="Trayectoria por años">
+    <div><b>2016</b><span>Nace RK Multimedia Studio. El 507 es Panamá.</span></div>
+    <div><b>2017</b><span>Firma a Aspirante. Álbum <i>Evolution</i>.</span></div>
+    <div><b>2018</b><span>Firma a SilverEsc. EP <i>The Platinum Crown</i>.</span></div>
+    <div><b>2019</b><span>“Pegao” con Demphra. Salto a España.</span></div>
+    <div><b>2020</b><span>“Dama de Noche” con El Chulo y Makano. Distribución con ONErpm.</span></div>
+    <div><b>2022</b><span>Abre RKM STUDIO. “Dónde Está” con Mista Mach.</span></div>
+    <div><b>2025</b><span>Compone para La Mara Santos. Sale “Ya Desperté” de Larimar.</span></div>
+  </div>
+</section>
+
+<!-- GALERÍA -->
+<section id="galeria" class="gallery">
+  <div class="wrap sec-head rv"><h2 class="split">Galería</h2><p class="mono">Pasa el ratón · toca para abrir</p></div>
+  <div class="wrap"><div class="wall" id="wall"></div></div>
+</section>
+
+<div class="cine" id="lb" hidden role="dialog" aria-modal="true" aria-label="Galería a pantalla completa">
+  <div class="cine-bg" id="cbg"></div>
+  <div class="cine-stage" id="cstage"></div>
+  <div class="cine-top">
+    <p class="cine-n"><b id="cnum">01</b><span id="ctot">/ 16</span></p>
+    <p class="cine-c" id="lbc"></p>
+    <div class="cine-btns">
+      <button type="button" class="cine-b" id="cplay" aria-label="Pase automático">▶</button>
+      <button type="button" class="cine-b" id="lbx" aria-label="Cerrar">✕</button>
+    </div>
+  </div>
+  <button type="button" class="cine-arrow prev" id="lbp" aria-label="Anterior">←</button>
+  <button type="button" class="cine-arrow next" id="lbn" aria-label="Siguiente">→</button>
+  <div class="cine-prog"><i id="cprog"></i></div>
+  <div class="cine-strip" id="cstrip"></div>
+</div>
+
+<!-- SELLO -->
+<section id="sello" class="label">
+  <div class="wrap">
+    <p class="mono rv">El sello · Panamá / España</p>
+    <h2 class="outline split">RK Multimedia<br>Studio</h2>
+    <div class="label-grid">
+    <figure class="label-photo duo rv"><img src="img/fotos/gorra-rk.webp" alt="Ricardo Ricks con gorra de RK" loading="lazy"></figure>
+    <ul class="roster rv">
+      <li>Aspirante</li><li>SilverEsc</li><li>Mista Mach</li><li>Maicky Miller</li><li>Demphra</li><li>Calero</li><li>Larimar</li>
+    </ul>
+    </div>
+    <div class="label-foot rv">
+      <p class="mono">360° · Distribución · Marketing · Producción · Publishing · Derechos</p>
+      <a class="btn inv" href="https://rkm.studio/" target="_blank" rel="noopener">rkm.studio ↗</a>
+    </div>
+  </div>
+</section>
+
+<!-- ESTUDIO -->
+
+<!-- MAPA DE COLABORACIONES -->
+<section id="colabs" class="colabs">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="split">Conexiones</h2><p class="mono">Toca un artista y suena su tema</p></div>
+    <div class="map rv"><svg id="map" viewBox="0 0 800 560" role="group" aria-label="Artistas con los que ha trabajado"></svg><p class="mono map-now" id="mapnow" aria-live="polite"></p></div>
+  </div>
+</section>
+
+<section id="estudio" class="studio">
+  <div class="studio-glow" aria-hidden="true"></div>
+  <div class="wrap studio-grid">
+    <div class="studio-in">
+      <p class="mono rv"><span class="rec"></span> Aranjuez · Madrid</p>
+      <h2 class="split">RKM Studio</h2>
+      <p class="studio-p rv">Su propio estudio desde 2022. Aquí nacen las producciones de RK Music y se graban, mezclan y masterizan los temas de los artistas del sello.</p>
+      <ul class="mono svc rv"><li>Producción</li><li>Grabación</li><li>Mezcla + Máster</li><li>Videoclips</li></ul>
+      <a class="btn rv mag" href="#reserva">Reserva tu sesión →</a>
+    </div>
+    <div class="studio-pics rv" aria-hidden="true">
+      <figure class="sp1"><img src="img/fotos/estudio-morado.webp" alt="" loading="lazy"><figcaption class="mono">● REC</figcaption></figure>
+      <figure class="sp2"><img src="img/fotos/estudio-selfie.webp" alt="" loading="lazy"></figure>
+      <div class="meter"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRENSA -->
+
+<!-- DETRÁS DE CÁMARAS + RESERVA -->
+<section id="backstage" class="backstage">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="split">Backstage</h2><p class="mono">Detrás de cámaras · toca una historia</p></div>
+    <div class="bubbles rv" id="bubbles"></div>
+  </div>
+</section>
+<div class="story" id="story" hidden role="dialog" aria-modal="true" aria-label="Historias">
+  <div class="story-bars" id="sbars"></div>
+  <div class="story-head"><img src="img/logo-ricardo-ricks.svg" alt=""><b>ricardoricks</b><span class="mono" id="stime"></span><button type="button" id="sx" aria-label="Cerrar">✕</button></div>
+  <div class="story-img" id="simg"></div>
+  <p class="story-cap" id="scap"></p>
+  <button type="button" class="story-nav prev" id="sp" aria-label="Anterior"></button>
+  <button type="button" class="story-nav next" id="sn" aria-label="Siguiente"></button>
+</div>
+
+<section id="reserva" class="reserva">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="split">Reserva</h2><p class="mono">RKM Studio · Aranjuez</p></div>
+    <div class="res-grid rv">
+      <div class="res-step"><p class="mono"><b>01</b> Servicio</p><div class="svc-pick" id="svcs"></div></div>
+      <div class="res-step"><p class="mono"><b>02</b> Día</p><div class="cal" id="cal"></div></div>
+      <div class="res-step"><p class="mono"><b>03</b> Hora</p><div class="slots" id="slots"><p class="mono res-hint">Elige un día</p></div></div>
+    </div>
+    <div class="res-sum rv"><p id="ressum" class="mono">Elige servicio, día y hora.</p><button type="button" class="btn" id="resgo" disabled>Pedir esta sesión →</button></div>
+    <p class="mono res-note">Disponibilidad orientativa. Te confirmamos por email.</p>
+  </div>
+</section>
+
+<section id="prensa">
+  <div class="wrap">
+    <div class="sec-head rv"><h2 class="split">Prensa</h2><p class="mono">2022</p></div>
+    <a class="press rv" href="https://www.moncloa.com/2022/09/13/ricardo-ricks-inaugura-nuevo-estudio-musical-en-aranjuez-madrid-1606596/" target="_blank" rel="noopener">
+      <span class="mono">13.09.22 · Moncloa.com · Qué! · Merca2 · Diario Siglo XXI · El Confidencial Digital</span>
+      <b>Ricardo Ricks inaugura nuevo estudio musical en Aranjuez</b><i>↗</i>
+    </a>
+    <a class="press rv" href="https://www.que.es/2022/08/26/ricardo-ricks-estrena-donde-esta-junto-al-cantante-mista-mach/" target="_blank" rel="noopener">
+      <span class="mono">26.08.22 · Qué! · Merca2 · Moncloa.com · Diario Siglo XXI</span>
+      <b>Ricardo Ricks estrena “Dónde Está” junto a Mista Mach</b><i>↗</i>
+    </a>
+  </div>
+</section>
+
+<!-- CONTACTO -->
+<section id="contacto" class="contact">
+  <div class="wrap">
+    <h2 class="huge split">Hablemos<span>.</span></h2>
+    <div class="contact-row">
+      <form name="contacto" method="POST" data-netlify="true" netlify-honeypot="web" id="form" class="rv">
+        <input type="hidden" name="form-name" value="contacto">
+        <p class="hp"><label>No rellenar <input name="web"></label></p>
+        <label><span class="mono">Nombre</span><input name="nombre" required autocomplete="name"></label>
+        <label><span class="mono">Email</span><input name="email" type="email" required autocomplete="email"></label>
+        <label><span class="mono">Para</span>
+          <select name="motivo" id="motivo"><option>Producción</option><option>Estudio</option><option>Sello</option><option>Prensa</option><option>Otro</option></select>
+        </label>
+        <label class="full"><span class="mono">Tu proyecto</span><textarea name="mensaje" rows="4" required></textarea></label>
+        <button class="btn" type="submit">Enviar →</button>
+        <p id="estado" class="mono" role="status"></p>
+      </form>
+      <div class="contact-side">
+      <figure class="contact-photo duo rv"><img src="img/fotos/gorro-anillos.webp" alt="Ricardo Ricks con gorro y anillos" loading="lazy"></figure>
+      <ul class="social mono rv">
+        <li><a href="https://www.instagram.com/ricardo_ricks/" target="_blank" rel="noopener">Instagram ↗</a></li>
+        <li><a href="https://www.tiktok.com/@ricardo_ricks" target="_blank" rel="noopener">TikTok ↗</a></li>
+        <li><a href="https://www.youtube.com/@RicardoRicks507" target="_blank" rel="noopener">YouTube ↗</a></li>
+        <li><a href="https://open.spotify.com/artist/0dwdA9QsSkIFKC884Q9QAs" target="_blank" rel="noopener">Spotify ↗</a></li>
+        <li><a href="https://x.com/ricardoricks507" target="_blank" rel="noopener">X ↗</a></li>
+        <li><a href="https://www.instagram.com/rkm_studio/" target="_blank" rel="noopener">RKM Studio ↗</a></li>
+      </ul>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="mono">
+  <span>© <span id="year">2026</span> Ricardo Ricks · RK Multimedia Studio</span>
+  <a href="#inicio">↑ Arriba</a>
+</footer>
+
+<div class="picker hp2" role="group" aria-label="Elegir portada">
+  <span>Portada</span>
+  <button type="button" data-h="cartel">1 · Cartel</button>
+  <button type="button" data-h="split">2 · Dividida</button>
+  <button type="button" data-h="slides">3 · Pase de fotos</button>
+</div>
+<div class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <div class="eq" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+    <div class="bar-main">
+      <iframe id="barframe" title="Reproductor de Spotify" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+      <p class="mono bar-note" id="barnote"></p>
+    </div>
+    <button class="bar-x" id="barx" type="button" aria-label="Cerrar reproductor">✕</button>
+  </div>
+</div>
+<div class="egg" id="egg" hidden aria-hidden="true"><b>RICARDO</b><b>RICKS</b><span>507</span></div>
+<canvas class="trail" id="trail" aria-hidden="true"></canvas>
+<div class="cur" id="cur" aria-hidden="true"></div>
+<script src="app.js?v=16"></script>
+<script src="extras.js?v=3"></script>
+</body>
+</html>
