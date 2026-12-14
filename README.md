@@ -20,6 +20,12 @@ Web estática (HTML, CSS y JavaScript, sin instalar nada). Se publica gratis en 
    - `sello`: sello del lanzamiento
    - `enlace`: enlace a Spotify, YouTube o Apple Music (puede quedar vacío)
    - `destacado`: escribe `si` para que salga en las tarjetas grandes (máximo 8)
+   - `tipo`: `Single`, `Álbum`, `EP` o `Proyecto`. Los álbumes y EPs salen arriba como discos que se abren
+   - `lanzamiento`: nombre del álbum o EP al que pertenece el tema (igual en todas sus filas)
+   - `pista`: número del tema dentro del álbum o EP
+   - `temas`: solo para un EP o álbum sin tracklist todavía, cuántos temas tiene
+   - `estado`: escribe `retirado` si el tema ya no está en las tiendas (se muestra sin enlace)
+   - Si un tema no tiene `spotify` ni `enlace`, el botón ↗ lo busca en Spotify
 3. Guarda. Si lo editas en Excel, guárdalo como **CSV UTF-8**.
 4. Al guardar en GitHub, Netlify publica el cambio solo en un minuto.
 

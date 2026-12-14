@@ -11,6 +11,66 @@
   });
   document.querySelectorAll('#menu a').forEach(a => a.addEventListener('click', cerrar));
 
+  // ---------- Entrar siempre arriba ----------
+  // El navegador recordaba la posición de la última visita (o el #ancla del último clic)
+  // y abría la web a mitad de página. Ahora siempre empieza en la portada,
+  // salvo que alguien llegue con un enlace directo a una sección.
+  if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
+  const alInicio = () => { if (!location.hash) window.scrollTo({ top: 0, behavior: 'instant' }); };
+  alInicio();
+  addEventListener('load', alInicio);
+  addEventListener('pageshow', e => { if (e.persisted) alInicio(); });
+  // Los enlaces internos hacen scroll sin dejar el #ancla en la dirección,
+  // así al recargar no se queda clavada en la sección del último clic.
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey) return;
+    const id = a.getAttribute('href').slice(1);
+    const dest = id ? document.getElementById(id) : null;
+    if (!dest) return;
+    e.preventDefault();
+    if (id === 'inicio') window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+    else dest.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' });
+    if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  });
+
+  // ---------- Indicador de sección activa en el menú ----------
+  const menu = document.getElementById('menu');
+  const ind = document.createElement('span'); ind.className = 'nav-ind'; ind.setAttribute('aria-hidden', 'true');
+  menu.appendChild(ind);
+  const links = [...menu.querySelectorAll('a[href^="#"]')];
+  const porId = Object.fromEntries(links.map(a => [a.getAttribute('href').slice(1), a]));
+  const secciones = [...document.querySelectorAll('main > section[id]')];
+  let activo = null;
+  const moverInd = () => {
+    if (!activo) { ind.classList.remove('on'); return; }
+    ind.style.transform = `translateX(${activo.offsetLeft + activo.offsetWidth / 2}px)`;
+    ind.classList.add('on');
+  };
+  const spy = () => {
+    const linea = innerHeight * .35;
+    let link = null;
+    for (const s of secciones) {
+      if (s.getBoundingClientRect().top > linea) break;
+      if (porId[s.id]) link = porId[s.id];          // Fotos, Sello, Estudio… y sus subsecciones
+      else if (s.id === 'inicio') link = null;
+    }
+    // al final de la página, Booking
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) link = porId.contacto;
+    if (link === activo) return;
+    links.forEach(a => { a.classList.toggle('act', a === link); a.toggleAttribute('aria-current', a === link); });
+    activo = link; moverInd();
+    if (link && menu.scrollWidth > menu.clientWidth && !top.classList.contains('open')) {
+      menu.scrollTo({ left: link.offsetLeft - menu.clientWidth / 2 + link.offsetWidth / 2, behavior: 'smooth' });
+    }
+  };
+  let spyPend = false;
+  addEventListener('scroll', () => { if (!spyPend) { spyPend = true; requestAnimationFrame(() => { spyPend = false; spy(); }); } }, { passive: true });
+  addEventListener('resize', () => { spy(); moverInd(); });
+  addEventListener('load', () => { spy(); moverInd(); });
+  if (document.fonts) document.fonts.ready.then(moverInd);
+  spy();
+
   // ---------- Visualizador de la portada ----------
   const cv = document.getElementById('viz');
   const ctx = cv.getContext('2d');
@@ -117,21 +177,65 @@
   let temas = [], todo = false;
   const mas = document.getElementById('mas');
 
+  // Botón de cada tema: ▶ suena en la web (Spotify), ↗ abre otra web,
+  // y si aún no tenemos el enlace directo, busca el tema en Spotify.
+  // Los temas retirados de las tiendas se muestran sin enlace.
+  const buscar = x => 'https://open.spotify.com/search/' + encodeURIComponent(`${x.titulo} ${x.artista.split(/,| y | feat/)[0]}`);
+  function boton(x) {
+    if (/retirad/i.test(x.estado)) return '<span class="off mono" title="Ya no está en las plataformas">fuera de tiendas</span>';
+    if (x.spotify) return `<button class="go" type="button" data-sp="${esc(x.spotify)}" aria-label="Reproducir ${esc(x.titulo)}">▶</button>`;
+    if (x.enlace) return `<a class="go" href="${esc(x.enlace)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(x.titulo)} en otra web" title="Abrir en otra web">↗</a>`;
+    return `<a class="go find" href="${buscar(x)}" target="_blank" rel="noopener" aria-label="Buscar ${esc(x.titulo)} en Spotify" title="Buscar en Spotify">↗</a>`;
+  }
+  let singles = [];
+  const lanzEl = document.getElementById('lanz');
+  const ORDEN_TIPO = { 'Álbum': 0, 'EP': 1, 'Proyecto': 2 };
+  function pintarLanz() {
+    const grupos = new Map();
+    temas.filter(x => x.tipo && !/^single$/i.test(x.tipo)).forEach(x => {
+      const k = x.lanzamiento || x.titulo;
+      if (!grupos.has(k)) grupos.set(k, { nombre: k, tipo: x.tipo, artista: x.artista.split(/,| y /)[0], anio: x.anio, rol: x.rol, temas: +x.temas || 0, pistas: [] });
+      const g = grupos.get(k);
+      if (x.pista) g.pistas.push(x);
+    });
+    const lista = [...grupos.values()].sort((a, b) => (ORDEN_TIPO[a.tipo] ?? 3) - (ORDEN_TIPO[b.tipo] ?? 3));
+    lanzEl.innerHTML = lista.map((g, i) => {
+      g.pistas.sort((a, b) => a.pista - b.pista);
+      const [c1, art, ink] = arts[(i + 3) % arts.length];
+      const n = g.pistas.length || g.temas;
+      const etiqueta = g.tipo === 'Proyecto' ? 'Proyecto' : g.tipo;
+      const primero = g.pistas.find(p => p.spotify);
+      const cuerpo = g.pistas.length
+        ? `<ol class="tracks mini">${g.pistas.map(x => `<li><div><b>${esc(x.titulo)}</b><small>${esc(x.artista)}</small></div><span class="meta mono">${esc(x.rol)}</span>${boton(x)}</li>`).join('')}</ol>`
+        : `<p class="mono pend">Tracklist completo muy pronto.</p><a class="btn ghost" href="${buscar({ titulo: g.nombre, artista: g.artista })}" target="_blank" rel="noopener">Escuchar en Spotify ↗</a>`;
+      return `<details class="disco rv">
+        <summary>
+          <span class="sleeve mini" style="--c1:${c1};--art:${art};color:${ink}" aria-hidden="true"><em>${esc(etiqueta)}</em><b>${esc(g.nombre.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2))}</b></span>
+          <span class="d-info"><b>${esc(g.nombre)}</b><small>${esc(g.artista)}</small>
+            <span class="mono">${esc(etiqueta)}${n ? ` · ${n} temas` : ''}${g.anio ? ' · ' + esc(g.anio) : ''}</span></span>
+          ${primero ? `<button class="go" type="button" data-sp="${esc(primero.spotify)}" aria-label="Reproducir ${esc(g.nombre)}">▶</button>` : '<span class="go plus" aria-hidden="true">+</span>'}
+        </summary>
+        <div class="d-body">${cuerpo}</div>
+      </details>`;
+    }).join('');
+    lanzEl.querySelectorAll('summary .go[data-sp]').forEach(b => b.addEventListener('click', e => e.stopPropagation()));
+    watch(lanzEl);
+  }
+
   function pintar() {
     const t = q.value.trim().toLowerCase(), r = rolSel.value;
-    const lista = temas.filter(x => (!t || (x.titulo + ' ' + x.artista).toLowerCase().includes(t)) && (!r || x.rol.startsWith(r)));
+    const lista = singles.filter(x => (!t || (x.titulo + ' ' + x.artista).toLowerCase().includes(t)) && (!r || x.rol.startsWith(r)));
     const filtrando = t || r;
     const ver = filtrando || todo ? lista : lista.slice(0, 10);
     mas.hidden = filtrando || todo || lista.length <= 10;
-    mas.textContent = `Ver los ${lista.length} temas ↓`;
+    mas.textContent = 'Ver todos los singles ↓';
     tracks.innerHTML = ver.map(x => `<li>
       <div><b>${esc(x.titulo)}</b><small>${esc(x.artista)}</small></div>
       <span class="meta mono">${esc(x.rol)}${x.anio ? ' · ' + esc(x.anio) : ''}</span>
-      ${x.spotify ? `<button class="go" type="button" data-sp="${esc(x.spotify)}" aria-label="Reproducir ${esc(x.titulo)}">▶</button>`
-        : x.enlace ? `<a class="go" href="${esc(x.enlace)}" target="_blank" rel="noopener" aria-label="Abrir ${esc(x.titulo)} en otra web" title="Abrir en otra web">↗</a>` : '<span></span>'}
+      ${boton(x)}
     </li>`).join('');
     marcar();
-    count.textContent = `${lista.length} / ${temas.length} temas`;
+    count.textContent = filtrando ? (lista.length ? `${lista.length} resultado${lista.length > 1 ? 's' : ''}` : 'Nada por aquí. Prueba con otro nombre.') : '';
   }
 
   fetch('catalogo.csv')
@@ -139,7 +243,7 @@
     .then(txt => {
       temas = parseCSV(txt).sort((a, b) => (+b.anio || 0) - (+a.anio || 0));
       window.rrTemas = temas; document.dispatchEvent(new CustomEvent('rr:temas', { detail: temas }));
-            const roles = [...new Set(temas.map(x => x.rol.split(' (')[0]))].sort();
+            const roles = [...new Set(temas.map(x => x.rol.split(' (')[0]))].filter(Boolean).sort();
       rolSel.innerHTML += roles.map(x => `<option>${esc(x)}</option>`).join('');
       const dest = document.getElementById('destacados');
       dest.innerHTML = temas.filter(x => /^s[ií]/i.test(x.destacado)).slice(0, 8).map((x, i) => {
@@ -159,7 +263,8 @@
       dest.querySelectorAll('em').forEach(e => e.style.fontStyle = 'normal');
       watch(dest);
       carrusel(dest);
-      contar(document.getElementById('nTemas'), temas.length);
+      singles = temas.filter(x => !x.tipo || /^single$/i.test(x.tipo));
+      pintarLanz();
       pintar();
     })
     .catch(() => { count.textContent = 'No se pudo cargar el catálogo.'; });

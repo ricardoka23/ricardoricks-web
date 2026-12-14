@@ -696,3 +696,40 @@ body.playing .picker.hp2{bottom:120px}
 .badge .b-from{font:400 22px var(--disp);letter-spacing:.02em;fill:#ffffff99}
 .badge .b-to{font:400 34px var(--disp);letter-spacing:0;fill:var(--a2)}
 .badge .b-arc{fill:none;stroke:var(--a2);stroke-width:2;stroke-dasharray:3 4;animation:dash 1.6s linear infinite}
+
+/* ===== MENÚ: sección activa ===== */
+@media (min-width:761px){.top nav{position:relative}}
+.top nav a.act{color:var(--a2);text-shadow:0 0 12px color-mix(in srgb,var(--a2) 60%,transparent)}
+.top nav a.cta.act{border-color:var(--a2)}
+.nav-ind{position:absolute;left:0;bottom:2px;width:7px;height:7px;margin-left:-3.5px;border-radius:50%;background:var(--a2);box-shadow:0 0 10px var(--a2),0 0 22px var(--a2);opacity:0;pointer-events:none;transition:transform .45s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.nav-ind.on{opacity:1}
+@media (max-width:760px){
+  .top nav .nav-ind{display:none}
+  .top nav a.act{color:var(--a2)}
+}
+
+/* ===== DISCOGRAFÍA: álbumes y EPs ===== */
+.lanz{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));align-items:start;gap:14px;margin:0 0 72px}
+.disco{border:1px solid var(--line);border-radius:14px;background:#ffffff05;overflow:hidden;transition:border-color .25s,background .25s}
+.disco:hover,.disco[open]{border-color:color-mix(in srgb,var(--a2) 55%,transparent);background:#ffffff09}
+.disco summary{list-style:none;display:grid;grid-template-columns:84px minmax(0,1fr) 44px;align-items:center;gap:14px;padding:12px;cursor:pointer}
+.disco summary::-webkit-details-marker{display:none}
+.disco .sleeve.mini{position:relative;inset:auto;width:84px;height:84px;border-radius:8px;padding:8px;justify-content:space-between;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.disco .sleeve.mini em{font:700 9px var(--mono);font-style:normal;text-transform:uppercase;letter-spacing:.12em}
+.disco .sleeve.mini b{font-size:30px;line-height:1;white-space:nowrap}
+.disco:hover .sleeve.mini{transform:rotate(-4deg) scale(1.04)}
+.d-info{display:flex;flex-direction:column;gap:3px;min-width:0}
+.d-info b{font:400 clamp(18px,1.8vw,22px)/1.05 var(--disp);text-transform:uppercase;overflow-wrap:anywhere}
+.d-info small{color:var(--ink);opacity:.8}
+.d-info .mono{font-size:11px;color:var(--a2);text-transform:uppercase;letter-spacing:.08em}
+.disco .go{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line);background:none;color:inherit;font-size:14px;cursor:pointer;text-decoration:none}
+.disco .go:hover{background:var(--a2);border-color:var(--a2);color:#000}
+.disco .go.plus{font-size:20px;transition:transform .3s}
+.disco[open] .go.plus{transform:rotate(45deg)}
+.d-body{padding:0 12px 14px}
+.d-body .pend{color:var(--mute);font-size:12px;margin:4px 4px 12px}
+.tracks.mini li{grid-template-columns:30px minmax(0,1fr) 44px;padding:10px 2px;gap:10px}
+.tracks.mini .meta{display:none}
+.tracks.mini li::before{font-size:11px}
+.tracks .off{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;text-align:right}
+@media (max-width:640px){.lanz{grid-template-columns:1fr}.disco summary{grid-template-columns:68px minmax(0,1fr) 44px}.disco .sleeve.mini{width:68px;height:68px}.tracks li .off{grid-row:1;grid-column:3}}
