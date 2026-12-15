@@ -733,3 +733,13 @@ body.playing .picker.hp2{bottom:120px}
 .tracks.mini li::before{font-size:11px}
 .tracks .off{font-size:10px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em;text-align:right}
 @media (max-width:640px){.lanz{grid-template-columns:1fr}.disco summary{grid-template-columns:68px minmax(0,1fr) 44px}.disco .sleeve.mini{width:68px;height:68px}.tracks li .off{grid-row:1;grid-column:3}}
+
+/* ===== CONTACTO: redes en fila, sin hueco ===== */
+.contact-row{align-items:stretch}
+.contact-side{align-content:start}
+.contact-photo{aspect-ratio:1/1}
+.social.redes{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:clamp(40px,6vw,72px);border:0}
+.social.redes a{justify-content:center;gap:8px;padding:18px 10px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;transition:border-color .2s,color .2s,background .2s,transform .2s}
+.social.redes a:hover{padding-left:10px;color:#000;background:var(--a2);border-color:var(--a2);transform:translateY(-3px)}
+@media (max-width:1000px){.social.redes{grid-template-columns:repeat(3,1fr)}}
+@media (max-width:520px){.social.redes{grid-template-columns:repeat(2,1fr)}.social.redes a{font-size:12px;padding:14px 8px}}
