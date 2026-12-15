@@ -189,12 +189,12 @@
   }
   let singles = [];
   const lanzEl = document.getElementById('lanz');
-  const ORDEN_TIPO = { 'Álbum': 0, 'EP': 1, 'Proyecto': 2 };
+  const ORDEN_TIPO = { 'Álbum': 0, 'EP': 1, 'Recopilatorio': 2 };
   function pintarLanz() {
     const grupos = new Map();
     temas.filter(x => x.tipo && !/^single$/i.test(x.tipo)).forEach(x => {
       const k = x.lanzamiento || x.titulo;
-      if (!grupos.has(k)) grupos.set(k, { nombre: k, tipo: x.tipo, artista: x.artista.split(/,| y /)[0], anio: x.anio, rol: x.rol, temas: +x.temas || 0, pistas: [] });
+      if (!grupos.has(k)) grupos.set(k, { nombre: k, tipo: x.tipo, artista: x.artista.split(/,| y /)[0], anio: x.anio, rol: x.rol, temas: +x.temas || 0, enlace: x.enlace, pistas: [] });
       const g = grupos.get(k);
       if (x.pista) g.pistas.push(x);
     });
@@ -203,11 +203,12 @@
       g.pistas.sort((a, b) => a.pista - b.pista);
       const [c1, art, ink] = arts[(i + 3) % arts.length];
       const n = g.pistas.length || g.temas;
-      const etiqueta = g.tipo === 'Proyecto' ? 'Proyecto' : g.tipo;
+      const etiqueta = g.tipo;
       const primero = g.pistas.find(p => p.spotify);
       const cuerpo = g.pistas.length
         ? `<ol class="tracks mini">${g.pistas.map(x => `<li><div><b>${esc(x.titulo)}</b><small>${esc(x.artista)}</small></div><span class="meta mono">${esc(x.rol)}</span>${boton(x)}</li>`).join('')}</ol>`
-        : `<p class="mono pend">Tracklist completo muy pronto.</p><a class="btn ghost" href="${buscar({ titulo: g.nombre, artista: g.artista })}" target="_blank" rel="noopener">Escuchar en Spotify ↗</a>`;
+        : g.enlace ? `<a class="btn ghost" href="${esc(g.enlace)}" target="_blank" rel="noopener">Escuchar el disco completo ↗</a>`
+        : `<p class="mono pend">Tracklist completo muy pronto.</p><a class="btn ghost" href="${buscar({ titulo: g.nombre, artista: g.artista })}" target="_blank" rel="noopener">Buscar en Spotify ↗</a>`;
       return `<details class="disco rv">
         <summary>
           <span class="sleeve mini" style="--c1:${c1};--art:${art};color:${ink}" aria-hidden="true"><em>${esc(etiqueta)}</em><b>${esc(g.nombre.replace(/[^\p{L}\p{N}]/gu, '').slice(0, 2))}</b></span>
