@@ -1,0 +1,25 @@
+{
+ "name": "Ricardo Ricks · Productor musical",
+ "short_name": "Ricardo Ricks",
+ "start_url": ".",
+ "display": "standalone",
+ "background_color": "#050505",
+ "theme_color": "#050505",
+ "icons": [
+  {
+   "src": "img/icono-192.png",
+   "sizes": "192x192",
+   "type": "image/png"
+  },
+  {
+   "src": "img/icono-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  },
+  {
+   "src": "favicon.svg",
+   "sizes": "any",
+   "type": "image/svg+xml"
+  }
+ ]
+}
